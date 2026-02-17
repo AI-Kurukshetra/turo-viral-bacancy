@@ -1,0 +1,53 @@
+import { NextResponse } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import type { NextRequest } from "next/server";
+
+export async function GET(request: NextRequest) {
+  const { searchParams, origin } = new URL(request.url);
+  const code = searchParams.get("code");
+
+  if (!code) {
+    return NextResponse.redirect(`${origin}/sign-in?error=missing_code`);
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return NextResponse.redirect(`${origin}/sign-in?error=missing_env`);
+  }
+
+  const response = NextResponse.redirect(`${origin}/`);
+  const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      get(name) {
+        return request.cookies.get(name)?.value;
+      },
+      set(name, value, options) {
+        response.cookies.set({ name, value, ...options });
+      },
+      remove(name, options) {
+        response.cookies.set({ name, value: "", ...options });
+      }
+    }
+  });
+
+  await supabase.auth.exchangeCodeForSession(code);
+
+  const { data: authData } = await supabase.auth.getUser();
+  if (authData.user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", authData.user.id)
+      .single();
+    if (profile?.role === "admin") {
+      return NextResponse.redirect(`${origin}/admin`, response);
+    }
+    if (profile?.role === "host") {
+      return NextResponse.redirect(`${origin}/host/dashboard`, response);
+    }
+  }
+
+  return response;
+}

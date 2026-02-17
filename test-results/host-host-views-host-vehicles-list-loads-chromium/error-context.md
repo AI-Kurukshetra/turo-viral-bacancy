@@ -1,0 +1,54 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "RG RideGrid mobility" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e5]: RG
+        - generic [ref=e6]:
+          - generic [ref=e7]: RideGrid
+          - generic [ref=e8]: mobility
+      - navigation [ref=e9]:
+        - link "Explore" [ref=e10] [cursor=pointer]:
+          - /url: /search
+        - link "Trips" [ref=e11] [cursor=pointer]:
+          - /url: /bookings
+        - link "Inbox" [ref=e12] [cursor=pointer]:
+          - /url: /messages/inbox
+        - link "Host" [ref=e13] [cursor=pointer]:
+          - /url: /host/dashboard
+      - button "Viral Parekh Viral Parekh" [ref=e16] [cursor=pointer]:
+        - img "Viral Parekh" [ref=e18]
+        - generic [ref=e19]: Viral Parekh
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - paragraph [ref=e24]: Host dashboard
+          - heading "Your performance" [level=1] [ref=e25]
+        - generic [ref=e26]:
+          - link "Manage vehicles" [ref=e27] [cursor=pointer]:
+            - /url: /host/vehicles
+          - link "Add vehicle" [ref=e28] [cursor=pointer]:
+            - /url: /host/vehicles/new
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - paragraph [ref=e31]: Revenue
+          - heading "$0" [level=2] [ref=e32]
+          - paragraph [ref=e33]: Completed bookings only
+        - generic [ref=e34]:
+          - paragraph [ref=e35]: Bookings
+          - heading "0" [level=2] [ref=e36]
+          - paragraph [ref=e37]: All trip statuses
+        - link "Fleet size 7 Active vehicles" [ref=e38] [cursor=pointer]:
+          - /url: /host/vehicles
+          - paragraph [ref=e39]: Fleet size
+          - heading "7" [level=2] [ref=e40]
+          - paragraph [ref=e41]: Active vehicles
+        - generic [ref=e42]:
+          - paragraph [ref=e43]: Utilization days
+          - heading "0" [level=2] [ref=e44]
+          - paragraph [ref=e45]: Booked days
+```

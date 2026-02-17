@@ -1,0 +1,47 @@
+{
+  "name": "ridegrid",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "seed": "node scripts/seed.mjs",
+    "verify-db": "node scripts/verify-db.mjs",
+    "reset-seed": "node scripts/reset-seed.mjs",
+    "check-vehicles": "node scripts/check-vehicles.mjs"
+  },
+  "dependencies": {
+    "@stripe/stripe-js": "4.4.0",
+    "@supabase/ssr": "0.4.0",
+    "@supabase/supabase-js": "2.45.4",
+    "dotenv": "16.4.5",
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "stripe": "16.8.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@testing-library/jest-dom": "6.4.2",
+    "@testing-library/react": "15.0.7",
+    "@types/node": "20.14.12",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "@vitejs/plugin-react": "4.3.1",
+    "autoprefixer": "10.4.19",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.5",
+    "jsdom": "24.1.1",
+    "postcss": "8.4.39",
+    "tailwindcss": "3.4.7",
+    "typescript": "5.5.4",
+    "vite": "5.4.2",
+    "vitest": "2.0.4"
+  }
+}
