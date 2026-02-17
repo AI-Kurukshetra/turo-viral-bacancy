@@ -54,12 +54,13 @@ export default function MessagesPage() {
     setLoading(true);
     setHasFetched(false);
 
-    supabase
-      .from("conversations")
-      .select("host_id, renter_id")
-      .eq("id", conversationId)
-      .single()
-      .then(async ({ data }) => {
+    const loadParticipants = async () => {
+      try {
+        const { data } = await supabase
+          .from("conversations")
+          .select("host_id, renter_id")
+          .eq("id", conversationId)
+          .single();
         if (!data) return;
         const ids = [data.host_id, data.renter_id].filter(Boolean);
         if (ids.length === 0) return;
@@ -70,31 +71,34 @@ export default function MessagesPage() {
         if (profiles && active) {
           setParticipantMap(new Map(profiles.map((profile) => [profile.id, profile])));
         }
-      })
-      .catch(() => {});
+      } catch {
+        // ignore
+      }
+    };
 
-    supabase
-      .from("messages")
-      .select("id, body, created_at, sender_id, profile:profiles(full_name, avatar_url)")
-      .eq("conversation_id", conversationId)
-      .order("created_at", { ascending: true })
-      .limit(50)
-      .then(({ data }) => {
+    void loadParticipants();
+
+    const loadMessages = async () => {
+      try {
+        const { data } = await supabase
+          .from("messages")
+          .select("id, body, created_at, sender_id, profile:profiles(full_name, avatar_url)")
+          .eq("conversation_id", conversationId)
+          .order("created_at", { ascending: true })
+          .limit(50);
         if (active && data) {
           setMessages(data as Message[]);
           setHasMore((data ?? []).length >= 50);
         }
+      } finally {
         if (active) {
           setLoading(false);
           setHasFetched(true);
         }
-      })
-      .catch(() => {
-        if (active) {
-          setLoading(false);
-          setHasFetched(true);
-        }
-      });
+      }
+    };
+
+    void loadMessages();
 
     const channel = supabase
       .channel(`conversation-${conversationId}`)
@@ -181,7 +185,7 @@ export default function MessagesPage() {
       .order("created_at", { ascending: true })
       .limit(50);
     if (data && data.length > 0) {
-      setMessages((prev) => [...data, ...prev]);
+      setMessages((prev) => [...(data as Message[]), ...prev]);
       setHasMore(data.length >= 50);
     } else {
       setHasMore(false);

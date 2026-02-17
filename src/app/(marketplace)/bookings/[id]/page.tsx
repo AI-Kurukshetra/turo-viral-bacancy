@@ -20,7 +20,7 @@ export default async function BookingDetailPage({
     notFound();
   }
 
-  const vehicle = booking.vehicles as {
+  const vehicle = (Array.isArray(booking.vehicles) ? booking.vehicles[0] : booking.vehicles) as {
     title: string;
     location_city: string;
     location_state: string;
@@ -29,7 +29,9 @@ export default async function BookingDetailPage({
   const conversationList = booking.conversations as { id?: string }[] | null;
   const conversationId = conversationList?.[0]?.id;
   const statusIndex = statusSteps.findIndex((step) => step.key === booking.status);
-  const readableStatus = booking.status.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const readableStatus = booking.status
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (c: string) => c.toUpperCase());
   const now = new Date();
   const tripStart = new Date(booking.start_at);
   const tripEnd = new Date(booking.end_at);

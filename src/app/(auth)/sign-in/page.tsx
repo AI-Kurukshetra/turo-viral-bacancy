@@ -16,31 +16,33 @@ export default function SignInPage() {
 
   useEffect(() => {
     let active = true;
-    supabase.auth.getUser().then(({ data }) => {
+    const checkSession = async () => {
+      const { data } = await supabase.auth.getUser();
       if (!active) return;
       if (data.user) {
-        supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", data.user.id)
-          .single()
-          .then(({ data: profile }) => {
-            if (!active) return;
-            if (profile?.role === "admin") {
-              window.location.href = "/admin";
-            } else if (profile?.role === "host") {
-              window.location.href = "/host/dashboard";
-            } else {
-              window.location.href = "/";
-            }
-          })
-          .catch(() => {
+        try {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .single();
+          if (!active) return;
+          if (profile?.role === "admin") {
+            window.location.href = "/admin";
+          } else if (profile?.role === "host") {
+            window.location.href = "/host/dashboard";
+          } else {
             window.location.href = "/";
-          });
+          }
+        } catch {
+          window.location.href = "/";
+        }
       } else {
         setCheckingSession(false);
       }
-    });
+    };
+
+    void checkSession();
     return () => {
       active = false;
     };

@@ -11,7 +11,14 @@ type NotificationPayload = {
   template?: string;
 };
 
-async function sendViaResend(payload: NotificationPayload) {
+type DeliveryResult = {
+  provider: string;
+  status: string;
+  error: string | null;
+  externalId: string | null;
+};
+
+async function sendViaResend(payload: NotificationPayload): Promise<DeliveryResult> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM ?? "RideGrid <no-reply@ridegrid.com>";
   if (!apiKey) {
@@ -42,7 +49,7 @@ async function sendViaResend(payload: NotificationPayload) {
 }
 
 export async function sendNotification(payload: NotificationPayload) {
-  let delivery = { provider: "console", status: "sent", error: null, externalId: null };
+  let delivery: DeliveryResult = { provider: "console", status: "sent", error: null, externalId: null };
 
   if (payload.channel === "email") {
     delivery = await sendViaResend(payload);

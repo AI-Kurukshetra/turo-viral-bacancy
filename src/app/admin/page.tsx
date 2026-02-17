@@ -24,11 +24,12 @@ export default async function AdminPage() {
           .createSignedUrl(item.document_path, 3600);
         documentUrl = data?.signedUrl ?? null;
       }
+      const profile = Array.isArray(item.profiles) ? item.profiles[0] : item.profiles;
       return {
         id: item.id,
         userId: item.user_id,
-        name: item.profiles?.full_name ?? "Unnamed host",
-        phone: item.profiles?.phone ?? null,
+        name: profile?.full_name ?? "Unnamed host",
+        phone: profile?.phone ?? null,
         licenseNumber: item.license_number,
         createdAt: item.created_at,
         documentUrl,
